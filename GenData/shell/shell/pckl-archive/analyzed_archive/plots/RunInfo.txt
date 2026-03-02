@@ -1,0 +1,7 @@
+Azure
+Day: 11
+Unique Functions: 200
+Reduction Factor: None
+Cutoff: 165 MB (65th Percentile)
+Splits: Baseline, 90-10, 80-20, 70-30
+Policies: LRU
