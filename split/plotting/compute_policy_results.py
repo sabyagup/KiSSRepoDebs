@@ -254,6 +254,7 @@ def compute_timings(file):
 
     name = "{}-{}-{}.pckl".format(policy, num_funcs.replace("-", "_"), mem)
     save_pth = os.path.join(save_path, name)
+    os.makedirs(save_path, exist_ok=True)
     # capacity_misses: dict[func_name] = invocations_not_handled
     # len_trace: long
     data = (policy, anal, capacity_misses, len_trace)
@@ -263,6 +264,7 @@ def compute_timings(file):
     
     #dump to archive pckls
     archive_pth = os.path.join(args.analyzedArchive_dir, name)
+    os.makedirs(args.analyzedArchive_dir, exist_ok=True)
     with open(archive_pth, "w+b") as f:
         pickle.dump(data, f)
 
@@ -275,6 +277,7 @@ def compute_QoS(file):
     QoS = analyze_QoS(policy, lambdas, miss_stats)
     name = "QoS{}-{}-{}.pckl".format(policy, num_funcs.replace("-", "_"), mem)
     save_pth = os.path.join(save_path, name)
+    os.makedirs(save_path, exist_ok=True)
     # capacity_misses: dict[func_name] = invocations_not_handled
     # len_trace: long
     QoSdata = (policy, QoS, capacity_misses, len_trace)
@@ -284,6 +287,7 @@ def compute_QoS(file):
     
     #dump to archive pckls
     archive_pth = os.path.join(args.analyzedArchive_dir, name)
+    os.makedirs(args.analyzedArchive_dir, exist_ok=True)
     with open(archive_pth, "w+b") as f:
         pickle.dump(QoSdata, f)
 
@@ -297,6 +301,7 @@ def compute_QoSlarge(file):
     QoSlarge = analyze_QoSlarge(policy, lambdas, miss_stats)
     name = "QoSLARGE{}-{}-{}.pckl".format(policy, num_funcs.replace("-", "_"), mem)
     save_pth = os.path.join(save_path, name)
+    os.makedirs(save_path, exist_ok=True)
     # capacity_misses: dict[func_name] = invocations_not_handled
     # len_trace: long
     QoSLARGEdata = (policy, QoSlarge, capacity_misses, len_trace)
@@ -310,6 +315,7 @@ def compute_QoSlarge(file):
     
     #dump to archive pckls
     archive_pth = os.path.join(args.analyzedArchive_dir, name)
+    os.makedirs(args.analyzedArchive_dir, exist_ok=True)
     with open(archive_pth, "w+b") as f:
         pickle.dump(QoSLARGEdata, f)
 

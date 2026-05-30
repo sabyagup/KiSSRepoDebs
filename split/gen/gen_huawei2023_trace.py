@@ -10,9 +10,12 @@ import random
 import numpy as np
 
 #Set directories and which day csvs we combine
-save_dir = '/home/ugrads/j/jacob.criscione/faascachemod/GenData/'
+# save_dir = '/home/ugrads/j/jacob.criscione/faascachemod/GenData/'
+# datapath = '/home/ugrads/j/jacob.criscione/faascachemod/Huawei_2023_Private/'
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-datapath = '/home/ugrads/j/jacob.criscione/faascachemod/Huawei_2023_Private/'
+save_dir = os.path.join(BASE_DIR, "GenData")
+datapath = os.path.join(BASE_DIR, "Huawei_2023_Private")
 requestsDir = "requests_minute/"
 execDir = "function_delay_minute/"
 coldDir = "platform_delay_minute/"
@@ -254,7 +257,7 @@ for j in range(1,1441):
 print("Starting Sort")
 out_trace = sorted(trace, key=lambda x: x[1])   
 print("Finished Sort")
-with open(os.path.join(save_dir, "huawei2023_day11-12-13_52U_300RF.pckl"), "w+b") as f:
+with open(os.path.join(save_dir, "huawei2023.pckl"), "w+b") as f:
     # format: (lambdas, trace) => 
     # lambdas:    dict[func_name] = (mem_size, cold_time, warm_time, drop_time(obselete))
     # trace = [LambdaData(func_name, mem, cold_time, warm_time), start_time]

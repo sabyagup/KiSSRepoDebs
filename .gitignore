@@ -1,0 +1,22 @@
+# Python virtual environments
+venv/
+*/venv/
+wsk-actions/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Generated outputs (optional, but recommended)
+GenData/shell/
+GenData/shell/analyzed/
+GenData/shell/logs/
+GenData/analyzedCsvArchive/
